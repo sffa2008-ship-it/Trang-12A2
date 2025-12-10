@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ - Ngo Thuy Trang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS cần thiết để bố cục About và hiệu ứng Hero hoạt động */
+        #about .about-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+        }
+
+        #about .about-text {
+            flex: 1; 
+            min-width: 300px; 
+        }
+
+        #about .about-image img {
+            width: 300px; 
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            cursor: pointer; /* Thêm con trỏ để báo hiệu có thể nhấp */
+        }
+
+        /* Style cho liên kết điều hướng đang hoạt động */
+        .nav-menu a.active {
+            color: #4e54c8;
+        }
+
+        /* CSS for Blog Preview Section */
+        #blog-preview {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: #fdfdfd;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .blog-item {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .blog-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .blog-item .blog-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer; /* Indicates it's clickable */
+        }
+
+        /* CSS for Image Lightbox */
+        .lightbox {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.85); /* Black w/ opacity */
+            backdrop-filter: blur(5px); /* The blur effect for the background */
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+            max-height: 80vh;
+            border-radius: 5px;
+            animation-name: zoom;
+            animation-duration: 0.6s;
+        }
+
+        @keyframes zoom {
+            from {transform:scale(0)} 
+            to {transform:scale(1)}
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-close:focus {
+            color: #bbb;
+            text-decoration: none;
+        }
+
+        /* Class to prevent body scroll when lightbox is open */
+        .no-scroll {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Misa</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Trang chủ & Về tôi</a></li>
+                <li><a href="skills.html">Kỹ năng & Sở thích</a></li>
+                <li><a href="blog.html">Blog & Bạn bè</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="greeting">Xin chào mọi người! Tui là</p>
+            <h1>Ngô Thùy Trang</h1>
+            <p class="subtitle"></p>
+            <div class="btn-group">
+                <a href="#about" class="btn btn-primary">Về bản thân</a>
+                <a href="blog.html" class="btn btn-outline">Bài viết</a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="about" class="reveal-on-scroll">
+        <div class="section-title">
+            <h2>Về bản thân</h2>
+            <p></p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Xin chào, tôi là Thùy Trang!</h3>
+                <p>Là một người tìm kiếm những trải nghiệm đẹp về cảnh quan khi đi du lịch, đẹp về hương vị trong ăn uống và đẹp về ngoại hình qua việc chăm sóc bản thân. Tóm lại, tôi yêu thích một lối sống cân bằng và giàu cảm hứng.</p>
+                <ul class="info-list">
+                    <li><strong>Trường:</strong> THPT Nguyễn Thị Diệu</li>
+                    <li><strong>Lớp:</strong> 12A2</li>
+                    <li><strong>Niên khóa:</strong> 2025-2026</li>
+                    <li><strong>Họ và tên:</strong> Ngô Thùy Trang</li>
+                    <li><strong>Ngày sinh:</strong> 26/06/2008</li>
+                    <li><strong>Địa chỉ:</strong> Ngô Gia Tự, Quận 10, Tp.Hồ Chí Minh</li>
+                    <li><strong>Email:</strong> thuytrang2606008@gmail.com</li>
+                    <li><strong>Điện thoại:</strong> 08994626026</li>
+                </ul>
+                <div class="interests">
+                    <div class="interest-item">
+                        <div class="interest-icon"><i class="fas fa-music"></i></div>
+                        <div>Âm nhạc</div>
+                    </div>
+                    <div class="interest-item">
+                        <div class="interest-icon"><i class="fas fa-plane"></i></div>
+                        <div>Du lịch</div>
+                    </div>
+                    <div class="interest-item">
+                        <div class="interest-icon"><i class="fas fa-film"></i></div>
+                        <div>Xem phim</div>
+                    </div>
+                </div>
+            </div>
+           <div class="about-image">
+                <img src="access/avatar.jpg" alt="Ảnh đại diện Ngo Thuy Trang" class="blog-image">
+            </div>
+        </div>
+    </section>
+    <!-- Lightbox/Modal for images -->
+    <div id="image-lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <footer class="reveal-on-scroll">
+        <div class="footer-content">
+            
+            <div class="footer-section contact-info-footer">
+                <h3>Ngô Thùy Trang</h3>
+                <ul style="margin-top: 1rem; color: rgba(255,255,255,0.8); list-style: none;">
+                    <li><i class="fas fa-envelope" style="margin-right: 8px;"></i> thuytrang2606008@gmail.com</li>
+                    <li><i class="fas fa-phone" style="margin-right: 8px;"></i> 08994626026</li>
+                </ul>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/thuy.trang.306290" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/_.trangthuy_/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Điều hướng</h3>
+                <ul>
+                    <li><a href="index.html">Trang chủ & Về tôi</a></li>
+                    <li><a href="skills.html">Kỹ năng & Sở thích</a></li>
+                    <li><a href="blog.html">Blog & Bạn bè</a></li>
+                    <li><a href="contact.html">Liên hệ</a></li>
+                </ul>
+            </div>
+            
+        </div>
+        <div class="copyright">
+            Copyright © 2025 Ngô Thùy Trang. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // --- SCRIPT FOR LIGHTBOX ---
+            const lightbox = document.getElementById('image-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const closeBtn = document.querySelector('.lightbox-close');
+            const images = document.querySelectorAll('.blog-image');
+
+            function openLightbox(e) {
+                lightbox.style.display = 'block';
+                lightboxImg.src = this.src;
+                document.body.classList.add('no-scroll');
+            }
+
+            function closeLightbox() {
+                lightbox.style.display = 'none';
+                lightboxImg.src = "";
+                document.body.classList.remove('no-scroll');
+            }
+
+            images.forEach(img => img.addEventListener('click', openLightbox));
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // --- SCRIPT FOR REVEAL ON SCROLL ---
+            const revealElements = document.querySelectorAll('.reveal-on-scroll');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>
